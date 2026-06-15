@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login – AquaGuard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Inter',sans-serif;min-height:100vh;
+  background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 40%,#bae6fd 100%);
+  display:flex;flex-direction:column;
+}
+.page-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:2rem 1rem;position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.35;pointer-events:none;animation:blobMove 10s ease-in-out infinite}
+.blob-1{width:500px;height:500px;background:#7dd3fc;top:-200px;left:-200px}
+.blob-2{width:400px;height:400px;background:#38bdf8;bottom:-200px;right:-200px;animation-delay:5s}
+@keyframes blobMove{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-30px) scale(1.05)}}
+
+.card{
+  background:rgba(255,255,255,0.85);backdrop-filter:blur(24px);
+  border:1px solid rgba(255,255,255,0.9);border-radius:24px;
+  padding:2.5rem;width:100%;max-width:440px;
+  box-shadow:0 24px 64px rgba(14,165,233,0.15),0 4px 16px rgba(0,0,0,0.06);
+  position:relative;z-index:1;
+  animation:slideUp 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+.logo-link{display:flex;align-items:center;gap:0.6rem;text-decoration:none;margin-bottom:1.8rem;justify-content:center}
+.logo-icon{width:40px;height:40px;background:linear-gradient(135deg,#0ea5e9,#0284c7);border-radius:12px;display:flex;align-items:center;justify-content:center;color:white;font-size:1.1rem}
+.logo-text{font-size:1.3rem;font-weight:800;background:linear-gradient(135deg,#0284c7,#0ea5e9);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+h1{font-size:1.6rem;font-weight:800;color:#0f172a;text-align:center;margin-bottom:0.3rem}
+.sub{text-align:center;color:#64748b;font-size:0.875rem;margin-bottom:1.8rem}
+.flash{padding:0.75rem 1rem;border-radius:10px;font-size:0.875rem;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem}
+.flash.error{background:#fff1f2;color:#9f1239;border:1px solid #fecdd3}
+.flash.success{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+
+.field{margin-bottom:1.2rem}
+label{display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:0.4rem}
+input[type=email],input[type=password]{
+  width:100%;padding:0.8rem 1rem 0.8rem 2.8rem;
+  border:1.5px solid #e2e8f0;border-radius:12px;
+  font-size:0.9rem;font-family:'Inter',sans-serif;
+  background:rgba(255,255,255,0.8);color:#0f172a;
+  transition:all 0.25s;outline:none;
+}
+input:focus{border-color:#0ea5e9;background:white;box-shadow:0 0 0 3px rgba(14,165,233,0.12)}
+.input-wrap{position:relative}
+.iico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:0.9rem;pointer-events:none}
+
+.forgot{display:block;text-align:right;font-size:0.8rem;color:#0ea5e9;text-decoration:none;margin-top:0.3rem;font-weight:500}
+.forgot:hover{text-decoration:underline}
+
+.btn-submit{
+  width:100%;padding:0.85rem;
+  background:linear-gradient(135deg,#0ea5e9,#0284c7);color:white;
+  border:none;border-radius:12px;font-size:1rem;font-weight:700;
+  cursor:pointer;transition:all 0.3s;
+  box-shadow:0 6px 24px rgba(14,165,233,0.35);margin-top:0.5rem;
+  position:relative;overflow:hidden;
+}
+.btn-submit::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent)}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(14,165,233,0.45)}
+
+.divider{display:flex;align-items:center;gap:1rem;margin:1.2rem 0;color:#94a3b8;font-size:0.8rem}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:#e2e8f0}
+.link-row{text-align:center;font-size:0.875rem;color:#64748b}
+.link-row a{color:#0ea5e9;font-weight:600;text-decoration:none}
+.link-row a:hover{text-decoration:underline}
+
+/* animated water drops bg */
+.drops{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.drop{
+  position:absolute;width:6px;height:6px;border-radius:50%;
+  background:rgba(14,165,233,0.2);animation:fall linear infinite;
+}
+@keyframes fall{0%{transform:translateY(-10px) scale(0);opacity:1}100%{transform:translateY(100vh) scale(1);opacity:0}}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="drops" id="drops"></div>
+
+  <div class="card">
+    <a href="/" class="logo-link">
+      <div class="logo-icon"><i class="fas fa-droplet"></i></div>
+      <span class="logo-text">AquaGuard</span>
+    </a>
+    <h1>Welcome Back</h1>
+    <p class="sub">Sign in to continue monitoring water health</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}
+      <div class="flash {{cat}}">
+        <i class="fas fa-{{' check-circle' if cat == 'success' else 'exclamation-circle'}}"></i> {{msg}}
+      </div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="/login">
+      <div class="field">
+        <label>Email Address</label>
+        <div class="input-wrap">
+          <i class="fas fa-envelope iico"></i>
+          <input type="email" name="email" placeholder="you@example.com" required>
+        </div>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="input-wrap">
+          <i class="fas fa-lock iico"></i>
+          <input type="password" name="password" id="pwd" placeholder="Your password" required style="padding-right:2.8rem">
+          <i class="fas fa-eye" id="togglePwd" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:#94a3b8;cursor:pointer;pointer-events:auto"></i>
+        </div>
+        <a href="#" class="forgot">Forgot password?</a>
+      </div>
+      <button type="submit" class="btn-submit">
+        <i class="fas fa-sign-in-alt" style="margin-right:0.5rem"></i>Sign In
+      </button>
+    </form>
+
+    <div class="divider">or</div>
+    <div class="link-row">Don't have an account? <a href="/signup">Sign up</a></div>
+  </div>
+</div>
+
+<script>
+document.getElementById('togglePwd').addEventListener('click',function(){
+  const inp=document.getElementById('pwd');
+  const isText=inp.type==='text';
+  inp.type=isText?'password':'text';
+  this.className=isText?'fas fa-eye':'fas fa-eye-slash';
+});
+
+// Animated drops
+const drops=document.getElementById('drops');
+for(let i=0;i<20;i++){
+  const d=document.createElement('div');
+  d.className='drop';
+  d.style.left=Math.random()*100+'%';
+  d.style.animationDuration=(Math.random()*4+3)+'s';
+  d.style.animationDelay=Math.random()*6+'s';
+  d.style.width=d.style.height=(Math.random()*6+3)+'px';
+  drops.appendChild(d);
+}
+</script>
+</body>
+</html>

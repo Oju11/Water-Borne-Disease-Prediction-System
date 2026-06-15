@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard – AquaGuard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:'Inter',sans-serif;
+    background:#f0f9ff;
+    color:#0f172a;
+    min-height:100vh;
+}
+.topbar{
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(14,165,233,0.15);
+    padding:0 2rem;
+    height:64px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 2px 12px rgba(14,165,233,0.08);
+}
+.logo{
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+    text-decoration:none;
+    font-size:1.2rem;
+    font-weight:800;
+}
+.logo .li{
+    width:32px;height:32px;
+    background:linear-gradient(135deg,#0ea5e9,#0284c7);
+    border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    color:white;
+}
+.logo span{
+    background:linear-gradient(135deg,#0284c7,#0ea5e9);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+.top-actions{
+    display:flex;
+    align-items:center;
+    gap:1rem;
+    flex-wrap:wrap;
+}
+.admin-badge{
+    font-size:0.9rem;
+    color:#0284c7;
+    font-weight:700;
+}
+.logout-btn{
+    padding:0.5rem 1rem;
+    border-radius:10px;
+    background:#fee2e2;
+    color:#dc2626;
+    text-decoration:none;
+    font-weight:700;
+    font-size:0.85rem;
+}
+.main{
+    max-width:1350px;
+    margin:2rem auto;
+    padding:0 1.5rem;
+}
+.hero{
+    background:linear-gradient(135deg,#0ea5e9,#0284c7,#0369a1);
+    color:white;
+    border-radius:24px;
+    padding:2rem;
+    margin-bottom:1.5rem;
+    box-shadow:0 12px 30px rgba(14,165,233,0.18);
+}
+.hero h1{
+    font-size:1.9rem;
+    font-weight:800;
+    margin-bottom:0.35rem;
+}
+.hero p{
+    color:rgba(255,255,255,0.85);
+    font-size:0.95rem;
+}
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:1rem;
+    margin-bottom:1.5rem;
+}
+.stat{
+    background:white;
+    border-radius:18px;
+    padding:1.2rem;
+    border:1px solid rgba(14,165,233,0.1);
+    box-shadow:0 4px 20px rgba(14,165,233,0.08);
+}
+.stat .label{
+    color:#64748b;
+    font-size:0.85rem;
+    margin-bottom:0.4rem;
+}
+.stat .value{
+    font-size:1.8rem;
+    font-weight:800;
+    color:#0f172a;
+}
+.section{
+    background:white;
+    border-radius:22px;
+    border:1px solid rgba(14,165,233,0.1);
+    box-shadow:0 4px 20px rgba(14,165,233,0.08);
+    margin-bottom:1.5rem;
+    overflow:hidden;
+}
+.section-head{
+    padding:1.1rem 1.4rem;
+    border-bottom:1px solid #eef6fb;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:1rem;
+    flex-wrap:wrap;
+}
+.section-head h2{
+    font-size:1.05rem;
+    font-weight:800;
+    color:#0f172a;
+}
+.count{
+    background:#e0f2fe;
+    color:#0284c7;
+    padding:0.3rem 0.8rem;
+    border-radius:999px;
+    font-size:0.78rem;
+    font-weight:700;
+}
+.table-wrap{overflow:auto}
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:1100px;
+}
+th,td{
+    padding:0.9rem 1rem;
+    text-align:left;
+    border-bottom:1px solid #f1f5f9;
+    font-size:0.85rem;
+    white-space:nowrap;
+    vertical-align:middle;
+}
+th{
+    background:#f8fbff;
+    color:#64748b;
+    font-size:0.74rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+}
+tr:hover td{background:#f9fdff}
+.risk{
+    display:inline-block;
+    padding:0.28rem 0.65rem;
+    border-radius:999px;
+    font-size:0.72rem;
+    font-weight:800;
+}
+.low{background:#dcfce7;color:#16a34a}
+.medium{background:#fef3c7;color:#d97706}
+.high{background:#fee2e2;color:#dc2626}
+.action-form{
+    display:inline-block;
+}
+.delete-btn{
+    border:none;
+    background:#dc2626;
+    color:white;
+    padding:0.45rem 0.8rem;
+    border-radius:9px;
+    font-size:0.78rem;
+    font-weight:700;
+    cursor:pointer;
+}
+.delete-btn:hover{
+    background:#b91c1c;
+}
+.flash-wrap{
+    margin-bottom:1rem;
+}
+.flash{
+    background:#dcfce7;
+    color:#166534;
+    padding:0.9rem 1rem;
+    border-radius:12px;
+    border:1px solid #bbf7d0;
+    font-size:0.9rem;
+    margin-bottom:0.7rem;
+}
+@media(max-width:768px){
+    .topbar{
+        height:auto;
+        padding:1rem;
+        flex-wrap:wrap;
+        gap:0.75rem;
+    }
+    .main{padding:0 1rem}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+    <a href="/" class="logo">
+        <div class="li"><i class="fas fa-droplet"></i></div>
+        <span>AquaGuard</span>
+    </a>
+    <div class="top-actions">
+        <div class="admin-badge"><i class="fas fa-user-shield"></i> Admin Panel</div>
+        <a href="/admin-logout" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+<div class="main">
+    <div class="flash-wrap">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="flash">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+    </div>
+
+    <div class="hero">
+        <h1>Admin Dashboard</h1>
+        <p>Monitor all registered users and their complete disease prediction history from one place.</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="label">Total Users</div>
+            <div class="value">{{ total_users }}</div>
+        </div>
+        <div class="stat">
+            <div class="label">Total Predictions</div>
+            <div class="value">{{ total_predictions }}</div>
+        </div>
+        <div class="stat">
+            <div class="label">Admin Username</div>
+            <div class="value" style="font-size:1.2rem;">admin</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-head">
+            <h2><i class="fas fa-users" style="color:#0ea5e9"></i> All Users</h2>
+            <div class="count">{{ users|length }} users</div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Created At</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.name }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.created_at }}</td>
+                        <td>
+                            <form class="action-form" method="POST" action="/admin/delete-user/{{ user.id }}" onsubmit="return confirm('Delete this user and all related records?')">
+                                <button type="submit" class="delete-btn">
+                                    <i class="fas fa-trash"></i> Delete User
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-head">
+            <h2><i class="fas fa-table" style="color:#0ea5e9"></i> All Prediction History</h2>
+            <div class="count">{{ all_predictions|length }} records</div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>User Name</th>
+                        <th>Email</th>
+                        <th>Temp</th>
+                        <th>DO</th>
+                        <th>pH</th>
+                        <th>WQI</th>
+                        <th>Turbidity</th>
+                        <th>Cholera</th>
+                        <th>Typhoid</th>
+                        <th>Diarrhea</th>
+                        <th>Hep A</th>
+                        <th>Dysentery</th>
+                        <th>Giardiasis</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for rec in all_predictions %}
+                    <tr>
+                        <td>{{ rec.id }}</td>
+                        <td>{{ rec.user_name }}</td>
+                        <td>{{ rec.user_email }}</td>
+                        <td>{{ rec.temperature }}</td>
+                        <td>{{ rec.dissolved_oxygen }}</td>
+                        <td>{{ rec.ph }}</td>
+                        <td>{{ rec.wqi }}</td>
+                        <td>{{ rec.turbidity }}</td>
+                        <td><span class="risk {{ rec.cholera_risk|lower }}">{{ rec.cholera_risk }}</span></td>
+                        <td><span class="risk {{ rec.typhoid_risk|lower }}">{{ rec.typhoid_risk }}</span></td>
+                        <td><span class="risk {{ rec.diarrhea_risk|lower }}">{{ rec.diarrhea_risk }}</span></td>
+                        <td><span class="risk {{ rec.hepatitisa_risk|lower }}">{{ rec.hepatitisa_risk }}</span></td>
+                        <td><span class="risk {{ rec.dysentery_risk|lower }}">{{ rec.dysentery_risk }}</span></td>
+                        <td><span class="risk {{ rec.giardiasis_risk|lower }}">{{ rec.giardiasis_risk }}</span></td>
+                        <td>{{ rec.created_at }}</td>
+                        <td>
+                            <form class="action-form" method="POST" action="/admin/delete-record/{{ rec.id }}" onsubmit="return confirm('Delete this prediction record?')">
+                                <button type="submit" class="delete-btn">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

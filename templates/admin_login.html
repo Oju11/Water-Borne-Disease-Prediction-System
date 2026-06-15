@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login – AquaGuard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    background:linear-gradient(135deg,#e0f2fe,#f8fbff);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:1.5rem;
+}
+.card{
+    width:100%;
+    max-width:430px;
+    background:white;
+    border-radius:24px;
+    padding:2rem;
+    box-shadow:0 12px 40px rgba(14,165,233,0.15);
+    border:1px solid rgba(14,165,233,0.12);
+}
+.icon{
+    width:64px;height:64px;margin:0 auto 1rem;
+    border-radius:18px;
+    background:linear-gradient(135deg,#0ea5e9,#0284c7);
+    display:flex;align-items:center;justify-content:center;
+    color:white;font-size:1.4rem;
+}
+h1{text-align:center;font-size:1.6rem;color:#0f172a;margin-bottom:0.4rem}
+p{text-align:center;color:#64748b;font-size:0.92rem;margin-bottom:1.6rem}
+.form-group{margin-bottom:1rem}
+label{
+    display:block;
+    font-size:0.85rem;
+    font-weight:600;
+    color:#334155;
+    margin-bottom:0.45rem;
+}
+input{
+    width:100%;
+    padding:0.9rem 1rem;
+    border:1.5px solid #dbeafe;
+    border-radius:12px;
+    font-size:0.95rem;
+    outline:none;
+}
+input:focus{
+    border-color:#0ea5e9;
+    box-shadow:0 0 0 3px rgba(14,165,233,0.1);
+}
+button{
+    width:100%;
+    margin-top:0.6rem;
+    padding:0.95rem 1rem;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,#0ea5e9,#0284c7);
+    color:white;
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+}
+button:hover{opacity:0.95}
+.note{
+    margin-top:1rem;
+    text-align:center;
+    font-size:0.82rem;
+    color:#94a3b8;
+}
+.flash{
+    background:#fee2e2;
+    color:#dc2626;
+    border-radius:12px;
+    padding:0.8rem 1rem;
+    margin-bottom:1rem;
+    font-size:0.9rem;
+    text-align:center;
+}
+.back{
+    display:block;
+    text-align:center;
+    margin-top:1rem;
+    color:#0284c7;
+    text-decoration:none;
+    font-weight:600;
+}
+</style>
+</head>
+<body>
+<div class="card">
+    <div class="icon"><i class="fas fa-user-shield"></i></div>
+    <h1>Admin Login</h1>
+    <p>Login to view all user accounts and prediction history.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+        <div class="form-group">
+            <label>Admin Username</label>
+            <input type="text" name="username" placeholder="Enter admin username" required>
+        </div>
+
+        <div class="form-group">
+            <label>Admin Password</label>
+            <input type="password" name="password" placeholder="Enter admin password" required>
+        </div>
+
+        <button type="submit"><i class="fas fa-right-to-bracket"></i> Login</button>
+    </form>
+
+    <div class="note">Default credentials: admin / admin</div>
+    <a href="/" class="back"><i class="fas fa-arrow-left"></i> Back to Home</a>
+</div>
+</body>
+</html>

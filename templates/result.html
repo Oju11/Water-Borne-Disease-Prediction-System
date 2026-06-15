@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Risk Results – AquaGuard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#f0f9ff;color:#0f172a;min-height:100vh}
+
+.topbar{background:rgba(255,255,255,0.9);backdrop-filter:blur(20px);border-bottom:1px solid rgba(14,165,233,0.15);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(14,165,233,0.08)}
+.tbar-logo{display:flex;align-items:center;gap:0.6rem;text-decoration:none;font-size:1.2rem;font-weight:800}
+.tbar-logo .li{width:32px;height:32px;background:linear-gradient(135deg,#0ea5e9,#0284c7);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-size:0.9rem}
+.tbar-logo span{background:linear-gradient(135deg,#0284c7,#0ea5e9);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tbar-right{display:flex;align-items:center;gap:1rem}
+.nav-link{text-decoration:none;color:#64748b;font-size:0.875rem;font-weight:500;padding:0.4rem 0.8rem;border-radius:8px;transition:all 0.2s}
+.nav-link:hover{background:#e0f2fe;color:#0284c7}
+.btn-logout{padding:0.4rem 1rem;background:#fee2e2;color:#dc2626;border:none;border-radius:8px;font-size:0.8rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all 0.2s}
+.btn-logout:hover{background:#fecaca}
+
+.main{max-width:960px;margin:2.5rem auto;padding:0 1.5rem}
+
+/* RESULT HEADER */
+.result-header{
+  background:linear-gradient(135deg,#0ea5e9,#0284c7,#0369a1);
+  border-radius:24px;padding:2rem 2.5rem;margin-bottom:2rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+  position:relative;overflow:hidden;
+  animation:slideDown 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+.result-header::before{
+  content:'';position:absolute;top:-50px;right:-50px;
+  width:250px;height:250px;border-radius:50%;
+  background:rgba(255,255,255,0.08);pointer-events:none;
+}
+.rh-left h1{color:white;font-size:1.5rem;font-weight:800;margin-bottom:0.3rem}
+.rh-left p{color:rgba(255,255,255,0.8);font-size:0.875rem}
+.rh-badge{
+  background:rgba(255,255,255,0.2);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.3);border-radius:12px;
+  padding:0.8rem 1.5rem;text-align:center;
+}
+.rh-badge .num{font-size:2rem;font-weight:900;color:white}
+.rh-badge .lbl{font-size:0.75rem;color:rgba(255,255,255,0.8)}
+
+/* RISK CARDS */
+.risk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-bottom:2rem}
+
+.risk-card{
+  background:white;border-radius:20px;padding:1.8rem;
+  box-shadow:0 4px 24px rgba(0,0,0,0.06);
+  border:1.5px solid #e2e8f0;
+  transition:all 0.3s ease;
+  animation:cardPop 0.5s cubic-bezier(0.16,1,0.3,1) backwards;
+  transform-style:preserve-3d;
+  position:relative;overflow:hidden;
+}
+.risk-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:20px 20px 0 0}
+.risk-card.low::before{background:linear-gradient(90deg,#22c55e,#16a34a)}
+.risk-card.medium::before{background:linear-gradient(90deg,#f59e0b,#d97706)}
+.risk-card.high::before{background:linear-gradient(90deg,#ef4444,#dc2626)}
+
+.risk-card:nth-child(1){animation-delay:0.1s}.risk-card:nth-child(2){animation-delay:0.15s}
+.risk-card:nth-child(3){animation-delay:0.2s}.risk-card:nth-child(4){animation-delay:0.25s}
+.risk-card:nth-child(5){animation-delay:0.3s}.risk-card:nth-child(6){animation-delay:0.35s}
+@keyframes cardPop{from{opacity:0;transform:scale(0.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+
+.risk-card:hover{transform:translateY(-6px) rotateX(3deg);box-shadow:0 16px 40px rgba(0,0,0,0.1)}
+
+.rc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.2rem}
+.rc-icon{
+  width:48px;height:48px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+}
+.risk-card.low .rc-icon{background:#dcfce7}
+.risk-card.medium .rc-icon{background:#fef3c7}
+.risk-card.high .rc-icon{background:#fee2e2}
+
+.risk-badge{
+  padding:0.3rem 0.9rem;border-radius:100px;font-size:0.75rem;font-weight:800;
+  letter-spacing:0.04em;text-transform:uppercase;
+}
+.risk-card.low .risk-badge{background:#dcfce7;color:#16a34a}
+.risk-card.medium .risk-badge{background:#fef3c7;color:#d97706}
+.risk-card.high .risk-badge{background:#fee2e2;color:#dc2626}
+
+.disease-name{font-size:1.15rem;font-weight:800;color:#0f172a;margin-bottom:0.3rem}
+.disease-desc{font-size:0.8rem;color:#64748b}
+
+/* GAUGE BAR */
+.gauge-wrap{margin-top:1rem}
+.gauge-label{display:flex;justify-content:space-between;font-size:0.75rem;color:#94a3b8;margin-bottom:0.4rem}
+.gauge-track{height:8px;background:#f1f5f9;border-radius:100px;overflow:hidden}
+.gauge-fill{height:100%;border-radius:100px;width:0;transition:width 1.2s cubic-bezier(0.16,1,0.3,1)}
+.risk-card.low .gauge-fill{background:linear-gradient(90deg,#4ade80,#22c55e)}
+.risk-card.medium .gauge-fill{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+.risk-card.high .gauge-fill{background:linear-gradient(90deg,#f87171,#ef4444)}
+
+/* SUMMARY */
+.summary-bar{
+  background:white;border-radius:20px;padding:1.5rem 2rem;
+  display:flex;gap:2rem;flex-wrap:wrap;align-items:center;justify-content:space-around;
+  box-shadow:0 4px 20px rgba(14,165,233,0.08);border:1px solid rgba(14,165,233,0.1);
+  margin-bottom:2rem;animation:fadeUp 0.6s ease 0.5s backwards;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.sum-item{text-align:center}
+.sum-num{font-size:1.8rem;font-weight:900}
+.sum-label{font-size:0.75rem;color:#64748b;font-weight:500}
+.sum-low{color:#22c55e}.sum-med{color:#f59e0b}.sum-high{color:#ef4444}
+
+/* ACTION BTNS */
+.action-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-bottom:2rem;animation:fadeUp 0.6s ease 0.7s backwards}
+.act-btn{
+  padding:0.8rem 1.8rem;border-radius:12px;font-weight:700;font-size:0.9rem;
+  text-decoration:none;display:flex;align-items:center;gap:0.5rem;transition:all 0.2s;cursor:pointer;border:none;
+}
+.act-primary{background:linear-gradient(135deg,#0ea5e9,#0284c7);color:white;box-shadow:0 4px 16px rgba(14,165,233,0.3)}
+.act-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(14,165,233,0.4)}
+.act-secondary{background:white;color:#0284c7;border:2px solid #e0f2fe}
+.act-secondary:hover{border-color:#0ea5e9;background:#f0f9ff}
+.act-history{background:#f8fafc;color:#64748b;border:2px solid #e2e8f0}
+.act-history:hover{border-color:#94a3b8}
+
+/* disease icons */
+.di-cholera::before{content:'🦠'}
+.di-typhoid::before{content:'🤒'}
+.di-diarrhea::before{content:'💊'}
+.di-hepatitisa::before{content:'🫀'}
+.di-dysentery::before{content:'🔴'}
+.di-giardiasis::before{content:'🔵'}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="/" class="tbar-logo">
+    <div class="li"><i class="fas fa-droplet"></i></div>
+    <span>AquaGuard</span>
+  </a>
+  <div class="tbar-right">
+    <span style="font-size:0.875rem;color:#64748b">Hello, <strong>{{ user_name }}</strong></span>
+    <a href="/upload" class="nav-link"><i class="fas fa-plus"></i> New Analysis</a>
+    <a href="/history" class="nav-link"><i class="fas fa-history"></i> History</a>
+    <a href="/analysis" class="nav-link"><i class="fas fa-history"></i> Analysis</a>
+    <a href="/logout" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="result-header">
+    <div class="rh-left">
+      <h1>🧪 Disease Risk Analysis Complete</h1>
+      <p>AI prediction based on your water quality parameters</p>
+    </div>
+    <div class="rh-badge">
+      <div class="num">6</div>
+      <div class="lbl">Diseases Screened</div>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary-bar" id="summaryBar">
+    <div class="sum-item">
+      <div class="sum-num sum-low" id="lowCount">0</div>
+      <div class="sum-label">Low Risk</div>
+    </div>
+    <div class="sum-item">
+      <div class="sum-num sum-med" id="medCount">0</div>
+      <div class="sum-label">Medium Risk</div>
+    </div>
+    <div class="sum-item">
+      <div class="sum-num sum-high" id="highCount">0</div>
+      <div class="sum-label">High Risk</div>
+    </div>
+    <div class="sum-item">
+      <div class="sum-num" style="color:#0ea5e9">6</div>
+      <div class="sum-label">Total Screened</div>
+    </div>
+  </div>
+
+  <!-- RISK CARDS -->
+  <div class="risk-grid">
+    {% set icons = {'Cholera':'🦠','Typhoid':'🤒','Diarrhea':'💊','Hepatitis A':'🫀','Dysentery':'🔴','Giardiasis':'🔵'} %}
+    {% set descs = {
+      'Cholera':'Bacterial infection causing severe watery diarrhea',
+      'Typhoid':'Systemic illness caused by Salmonella typhi bacteria',
+      'Diarrhea':'Intestinal condition with loose or watery stools',
+      'Hepatitis A':'Liver infection caused by the hepatitis A virus',
+      'Dysentery':'Infection causing diarrhea with blood or mucus',
+      'Giardiasis':'Intestinal infection from the Giardia parasite'
+    } %}
+    {% set gauge_vals = {'Low': 25, 'Medium': 60, 'High': 95} %}
+    {% for item in results %}
+    <div class="risk-card {{ item.risk | lower }}" data-risk="{{ item.risk }}">
+      <div class="rc-top">
+        <div class="rc-icon">{{ icons[item.disease] }}</div>
+        <span class="risk-badge">{{ item.risk }} Risk</span>
+      </div>
+      <div class="disease-name">{{ item.disease }}</div>
+      <div class="disease-desc">{{ descs[item.disease] }}</div>
+      <div class="gauge-wrap">
+        <div class="gauge-label"><span>Risk Level</span><span>{{ item.risk }}</span></div>
+        <div class="gauge-track">
+          <div class="gauge-fill" data-width="{{ gauge_vals[item.risk] }}"></div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="action-btns">
+    <a href="/upload" class="act-btn act-primary"><i class="fas fa-redo"></i> New Analysis</a>
+    <a href="/history" class="act-btn act-secondary"><i class="fas fa-history"></i> View History</a>
+    <button class="act-btn act-history" onclick="window.print()"><i class="fas fa-print"></i> Print Report</button>
+  </div>
+
+</div>
+
+<script>
+// Animate gauge bars
+window.addEventListener('load',()=>{
+  document.querySelectorAll('.gauge-fill').forEach(fill=>{
+    setTimeout(()=>fill.style.width=fill.dataset.width+'%',300);
+  });
+
+  // Count summary
+  let low=0,med=0,high=0;
+  document.querySelectorAll('.risk-card').forEach(c=>{
+    const r=c.dataset.risk;
+    if(r==='Low')low++;else if(r==='Medium')med++;else high++;
+  });
+  animCount('lowCount',low);
+  animCount('medCount',med);
+  animCount('highCount',high);
+});
+
+function animCount(id,target){
+  const el=document.getElementById(id);
+  let i=0;
+  const t=setInterval(()=>{
+    i++;el.textContent=i;
+    if(i>=target)clearInterval(t);
+  },120);
+}
+
+// 3D tilt
+document.querySelectorAll('.risk-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-0.5;
+    const y=(e.clientY-r.top)/r.height-0.5;
+    card.style.transform=`translateY(-6px) rotateY(${x*12}deg) rotateX(${-y*12}deg)`;
+  });
+  card.addEventListener('mouseleave',()=>card.style.transform='');
+});
+</script>
+</body>
+</html>

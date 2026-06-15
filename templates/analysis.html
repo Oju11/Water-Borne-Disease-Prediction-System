@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis – AquaGuard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{
+            font-family:'Inter',sans-serif;
+            background:#f0f9ff;
+            color:#0f172a;
+            min-height:100vh;
+        }
+
+        .topbar{
+            background:rgba(255,255,255,0.92);
+            backdrop-filter:blur(20px);
+            border-bottom:1px solid rgba(14,165,233,0.15);
+            padding:0 2rem;
+            height:64px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            position:sticky;
+            top:0;
+            z-index:100;
+            box-shadow:0 2px 12px rgba(14,165,233,0.08);
+        }
+
+        .tbar-logo{
+            display:flex;
+            align-items:center;
+            gap:0.6rem;
+            text-decoration:none;
+            font-size:1.2rem;
+            font-weight:800;
+        }
+
+        .tbar-logo .li{
+            width:32px;
+            height:32px;
+            background:linear-gradient(135deg,#0ea5e9,#0284c7);
+            border-radius:8px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:white;
+            font-size:0.9rem;
+        }
+
+        .tbar-logo span{
+            background:linear-gradient(135deg,#0284c7,#0ea5e9);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .tbar-right{
+            display:flex;
+            align-items:center;
+            gap:1rem;
+            flex-wrap:wrap;
+        }
+
+        .nav-link{
+            text-decoration:none;
+            color:#64748b;
+            font-size:0.9rem;
+            font-weight:600;
+            padding:0.45rem 0.85rem;
+            border-radius:8px;
+            transition:all 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active{
+            background:#e0f2fe;
+            color:#0284c7;
+        }
+
+        .main{
+            max-width:1100px;
+            margin:2.5rem auto;
+            padding:0 1.5rem;
+        }
+
+        .hero{
+            background:linear-gradient(135deg,#0ea5e9,#0284c7,#0369a1);
+            border-radius:24px;
+            padding:2rem;
+            color:white;
+            margin-bottom:1.5rem;
+            box-shadow:0 10px 30px rgba(14,165,233,0.18);
+        }
+
+        .hero h1{
+            font-size:2rem;
+            font-weight:800;
+            margin-bottom:0.5rem;
+        }
+
+        .hero p{
+            color:rgba(255,255,255,0.85);
+            font-size:0.95rem;
+            max-width:700px;
+            line-height:1.7;
+        }
+
+        .card{
+            background:white;
+            border-radius:22px;
+            padding:1.5rem;
+            border:1px solid rgba(14,165,233,0.1);
+            box-shadow:0 6px 28px rgba(14,165,233,0.08);
+        }
+
+        .card-head{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:1rem;
+            flex-wrap:wrap;
+            margin-bottom:1rem;
+        }
+
+        .card-head h2{
+            font-size:1.15rem;
+            font-weight:800;
+            color:#0f172a;
+        }
+
+        .badge{
+            display:inline-flex;
+            align-items:center;
+            gap:0.45rem;
+            padding:0.45rem 0.9rem;
+            border-radius:999px;
+            background:#e0f2fe;
+            color:#0284c7;
+            font-size:0.8rem;
+            font-weight:700;
+        }
+
+        .chart-wrap{
+            background:#f8fbff;
+            border:1px solid #e0f2fe;
+            border-radius:18px;
+            padding:1rem;
+            overflow:hidden;
+        }
+
+        .chart-wrap img{
+            width:100%;
+            height:auto;
+            display:block;
+            border-radius:12px;
+        }
+
+        .note{
+            margin-top:1rem;
+            color:#64748b;
+            font-size:0.92rem;
+            line-height:1.7;
+        }
+
+        @media (max-width:768px){
+            .topbar{
+                padding:0 1rem;
+                height:auto;
+                min-height:64px;
+                flex-wrap:wrap;
+                gap:0.75rem;
+                padding-top:0.75rem;
+                padding-bottom:0.75rem;
+            }
+            .tbar-right{
+                width:100%;
+                justify-content:flex-start;
+            }
+            .main{
+                margin:1.5rem auto;
+                padding:0 1rem;
+            }
+            .hero{
+                padding:1.4rem;
+            }
+            .hero h1{
+                font-size:1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <a href="/" class="tbar-logo">
+        <div class="li"><i class="fas fa-droplet"></i></div>
+        <span>AquaGuard</span>
+    </a>
+    <div class="tbar-right">
+        <a href="/upload" class="nav-link"><i class="fas fa-plus"></i> New Analysis</a>
+        <a href="/analysis" class="nav-link active"><i class="fas fa-chart-line"></i> Analysis</a>
+        <a href="/history" class="nav-link"><i class="fas fa-history"></i> History</a>
+    </div>
+</div>
+
+<div class="main">
+    <div class="hero">
+        <h1>📊 Model Analysis</h1>
+        <!-- <p>This page shows the saved model accuracy visualization from your trained water-borne disease prediction system, displayed directly from the Flask static folder. [web:52][web:58]</p> -->
+    </div>
+
+    <div class="card">
+        <div class="card-head">
+            <h2>Model Accuracy Chart</h2>
+            <!-- <div class="badge"><i class="fas fa-image"></i> PNG from static folder</div> -->
+        </div>
+
+        <div class="chart-wrap">
+            <img src="{{ url_for('static', filename='mac.png') }}" alt="Model accuracy chart">
+        </div>
+
+
+    </div>
+</div>
+
+</body>
+</html>

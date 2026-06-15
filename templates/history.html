@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>History – AquaGuard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#f0f9ff;color:#0f172a;min-height:100vh}
+
+/* ── TOPBAR ── */
+.topbar{
+  background:rgba(255,255,255,0.92);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(14,165,233,0.15);
+  padding:0 2rem;height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 12px rgba(14,165,233,0.08);
+}
+.tbar-logo{display:flex;align-items:center;gap:0.6rem;text-decoration:none;font-size:1.2rem;font-weight:800}
+.tbar-logo .li{
+  width:32px;height:32px;
+  background:linear-gradient(135deg,#0ea5e9,#0284c7);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  color:white;font-size:0.9rem;
+}
+.tbar-logo span{
+  background:linear-gradient(135deg,#0284c7,#0ea5e9);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.tbar-right{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.tbar-user{font-size:0.875rem;color:#64748b}
+.tbar-user strong{color:#0f172a}
+.nav-link{
+  text-decoration:none;color:#64748b;font-size:0.875rem;font-weight:500;
+  padding:0.4rem 0.8rem;border-radius:8px;transition:all 0.2s;
+}
+.nav-link:hover{background:#e0f2fe;color:#0284c7}
+.btn-logout{
+  padding:0.4rem 1rem;background:#fee2e2;color:#dc2626;
+  border:none;border-radius:8px;font-size:0.8rem;font-weight:600;
+  cursor:pointer;text-decoration:none;transition:all 0.2s;
+}
+.btn-logout:hover{background:#fecaca}
+
+/* ── MAIN ── */
+.main{max-width:1200px;margin:2.5rem auto;padding:0 1.5rem}
+
+/* ── PAGE HEADER ── */
+.page-header{
+  background:linear-gradient(135deg,#0ea5e9,#0284c7,#0369a1);
+  border-radius:22px;padding:1.8rem 2rem;margin-bottom:2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;position:relative;overflow:hidden;
+  animation:fadeDown 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+.page-header::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:220px;height:220px;border-radius:50%;
+  background:rgba(255,255,255,0.07);pointer-events:none;
+}
+.page-header::after{
+  content:'';position:absolute;bottom:-40px;left:30%;
+  width:160px;height:160px;border-radius:50%;
+  background:rgba(255,255,255,0.05);pointer-events:none;
+}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+.ph-text h1{color:white;font-size:1.45rem;font-weight:800;margin-bottom:0.25rem}
+.ph-text p{color:rgba(255,255,255,0.8);font-size:0.85rem}
+.ph-badge{
+  background:rgba(255,255,255,0.18);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.3);border-radius:14px;
+  padding:0.8rem 1.6rem;text-align:center;flex-shrink:0;
+}
+.ph-badge .num{font-size:2rem;font-weight:900;color:white;line-height:1}
+.ph-badge .lbl{font-size:0.72rem;color:rgba(255,255,255,0.75);margin-top:0.2rem}
+
+/* ── STATS STRIP ── */
+.stats-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:1.5rem}
+.stat-chip{
+  background:white;border-radius:16px;padding:1rem 1.2rem;
+  display:flex;align-items:center;gap:0.8rem;
+  box-shadow:0 2px 12px rgba(14,165,233,0.07);
+  border:1px solid rgba(14,165,233,0.1);
+  animation:slideUp 0.5s cubic-bezier(0.16,1,0.3,1) backwards;
+}
+.stat-chip:nth-child(1){animation-delay:0.08s}
+.stat-chip:nth-child(2){animation-delay:0.14s}
+.stat-chip:nth-child(3){animation-delay:0.20s}
+.stat-chip:nth-child(4){animation-delay:0.26s}
+@keyframes slideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.sc-icon{
+  width:42px;height:42px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;flex-shrink:0;
+}
+.sc-icon.blue{background:#e0f2fe;color:#0ea5e9}
+.sc-icon.green{background:#dcfce7;color:#16a34a}
+.sc-icon.yellow{background:#fef3c7;color:#d97706}
+.sc-icon.red{background:#fee2e2;color:#dc2626}
+.sc-info .num{font-size:1.5rem;font-weight:800;color:#0f172a;line-height:1.1}
+.sc-info .lbl{font-size:0.72rem;color:#64748b;margin-top:0.1rem}
+
+/* ── CHARTS ── */
+.charts-grid{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:1.2rem;
+  margin-bottom:1.5rem;
+}
+.chart-card{
+  background:white;
+  border-radius:22px;
+  border:1px solid rgba(14,165,233,0.1);
+  box-shadow:0 4px 28px rgba(14,165,233,0.09);
+  padding:1.2rem 1.2rem 1rem;
+  animation:slideUp 0.5s cubic-bezier(0.16,1,0.3,1) backwards;
+}
+.chart-card.large{grid-column:span 8}
+.chart-card.small{grid-column:span 4}
+.chart-card.full{grid-column:span 12}
+.chart-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:0.8rem;margin-bottom:1rem;flex-wrap:wrap;
+}
+.chart-title{
+  font-size:1rem;font-weight:700;color:#0f172a;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.chart-sub{font-size:0.76rem;color:#64748b}
+.chart-box{
+  position:relative;
+  height:320px;
+}
+.chart-box.short{height:280px}
+
+/* ── TABLE CARD ── */
+.table-card{
+  background:white;border-radius:22px;overflow:hidden;
+  box-shadow:0 4px 28px rgba(14,165,233,0.09);
+  border:1px solid rgba(14,165,233,0.1);
+  animation:slideUp 0.5s cubic-bezier(0.16,1,0.3,1) 0.3s backwards;
+}
+.table-toolbar{
+  padding:1.2rem 1.5rem;border-bottom:1px solid #f1f5f9;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.8rem;
+}
+.tt-left{display:flex;align-items:center;gap:0.6rem}
+.tt-left h2{font-size:1rem;font-weight:700;color:#0f172a}
+.tt-left .count-badge{
+  background:#e0f2fe;color:#0284c7;
+  padding:0.2rem 0.6rem;border-radius:100px;font-size:0.72rem;font-weight:700;
+}
+.search-box{position:relative}
+.search-box i{
+  position:absolute;left:0.75rem;top:50%;transform:translateY(-50%);
+  color:#94a3b8;font-size:0.85rem;pointer-events:none;
+}
+.search-box input{
+  padding:0.5rem 1rem 0.5rem 2.2rem;
+  border:1.5px solid #e2e8f0;border-radius:10px;
+  font-size:0.85rem;outline:none;font-family:'Inter',sans-serif;
+  transition:all 0.2s;background:#f8fafc;width:220px;color:#0f172a;
+}
+.search-box input:focus{
+  border-color:#0ea5e9;background:white;
+  box-shadow:0 0 0 3px rgba(14,165,233,0.1);
+}
+
+/* ── TABLE ── */
+.table-wrap{overflow-x:auto}
+.table-wrap::-webkit-scrollbar{height:4px}
+.table-wrap::-webkit-scrollbar-track{background:#f1f5f9}
+.table-wrap::-webkit-scrollbar-thumb{background:#bae6fd;border-radius:2px}
+
+table{width:100%;border-collapse:collapse;min-width:900px}
+thead th{
+  padding:0.8rem 1rem;text-align:left;
+  font-size:0.7rem;font-weight:700;color:#94a3b8;
+  text-transform:uppercase;letter-spacing:0.07em;
+  background:#f8fafc;border-bottom:1px solid #f1f5f9;
+  white-space:nowrap;
+}
+tbody tr{
+  border-bottom:1px solid #f8fafc;
+  transition:background 0.15s,transform 0.15s;
+  animation:rowReveal 0.4s ease backwards;
+}
+tbody tr:hover{background:#f0f9ff}
+tbody tr:last-child{border-bottom:none}
+@keyframes rowReveal{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+tbody td{
+  padding:0.9rem 1rem;font-size:0.85rem;color:#374151;white-space:nowrap;
+}
+.td-index{font-size:0.78rem;font-weight:600;color:#94a3b8;width:36px}
+.td-date-main{font-weight:600;color:#0f172a;font-size:0.85rem}
+.td-date-sub{font-size:0.72rem;color:#94a3b8;margin-top:0.1rem}
+.td-val{font-weight:600;color:#0f172a;font-variant-numeric:tabular-nums}
+
+/* ── RISK PILLS ── */
+.risk-pill{
+  display:inline-flex;align-items:center;gap:0.3rem;
+  padding:0.22rem 0.65rem;border-radius:100px;
+  font-size:0.7rem;font-weight:800;letter-spacing:0.03em;
+  text-transform:uppercase;white-space:nowrap;
+}
+.risk-pill::before{content:'';width:6px;height:6px;border-radius:50%;display:inline-block}
+.rp-Low{background:#dcfce7;color:#16a34a}
+.rp-Low::before{background:#16a34a}
+.rp-Medium{background:#fef3c7;color:#d97706}
+.rp-Medium::before{background:#d97706}
+.rp-High{background:#fee2e2;color:#dc2626}
+.rp-High::before{background:#dc2626}
+
+/* ── TABLE FOOTER ── */
+.table-footer{
+  padding:1rem 1.5rem;border-top:1px solid #f1f5f9;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;
+}
+.tf-info{font-size:0.8rem;color:#94a3b8}
+.tf-action{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  padding:0.5rem 1.2rem;
+  background:linear-gradient(135deg,#0ea5e9,#0284c7);color:white;
+  border-radius:9px;text-decoration:none;font-size:0.8rem;font-weight:700;
+  transition:all 0.2s;box-shadow:0 3px 12px rgba(14,165,233,0.25);
+}
+.tf-action:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(14,165,233,0.35)}
+
+/* ── EMPTY STATE ── */
+.empty-state{padding:5rem 2rem;text-align:center}
+.empty-icon{font-size:3.5rem;margin-bottom:1rem;display:block;animation:floatIcon 3s ease-in-out infinite}
+@keyframes floatIcon{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.empty-state h3{font-size:1.15rem;font-weight:700;color:#0f172a;margin-bottom:0.5rem}
+.empty-state p{color:#64748b;font-size:0.875rem;line-height:1.6;margin-bottom:1.5rem;max-width:360px;margin-left:auto;margin-right:auto}
+.empty-btn{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.75rem 2rem;
+  background:linear-gradient(135deg,#0ea5e9,#0284c7);color:white;
+  border-radius:11px;text-decoration:none;font-weight:700;font-size:0.9rem;
+  box-shadow:0 6px 20px rgba(14,165,233,0.3);transition:all 0.2s;
+}
+.empty-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(14,165,233,0.4)}
+
+/* ── NO SEARCH RESULTS ── */
+.no-results{display:none;padding:2.5rem;text-align:center}
+.no-results p{color:#94a3b8;font-size:0.9rem}
+
+/* ── SCROLL TO TOP ── */
+#scrollTop{
+  position:fixed;bottom:2rem;right:2rem;
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,#0ea5e9,#0284c7);
+  color:white;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;opacity:0;pointer-events:none;
+  transition:all 0.3s;z-index:999;
+  box-shadow:0 4px 16px rgba(14,165,233,0.4);
+}
+#scrollTop.show{opacity:1;pointer-events:auto}
+#scrollTop:hover{transform:translateY(-3px)}
+
+@media (max-width: 992px){
+  .chart-card.large,.chart-card.small,.chart-card.full{grid-column:span 12}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="/" class="tbar-logo">
+    <div class="li"><i class="fas fa-droplet"></i></div>
+    <span>AquaGuard</span>
+  </a>
+  <div class="tbar-right">
+    <span class="tbar-user">Hello, <strong>{{ user_name }}</strong></span>
+    <a href="/upload" class="nav-link"><i class="fas fa-plus"></i> New Analysis</a>
+    <a href="/analysis" class="nav-link"><i class="fas fa-history"></i> Analysis</a>
+    <a href="/logout" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+</div>
+
+<div class="main">
+  <div class="page-header">
+    <div class="ph-text">
+      <h1>📋 Prediction History</h1>
+      <p>All your previous water quality analyses and disease risk results</p>
+    </div>
+    <div class="ph-badge">
+      <div class="num">{{ records | length }}</div>
+      <div class="lbl">Total Records</div>
+    </div>
+  </div>
+
+  {% if records %}
+
+  <div class="stats-strip">
+    <div class="stat-chip">
+      <div class="sc-icon blue"><i class="fas fa-database"></i></div>
+      <div class="sc-info">
+        <div class="num">{{ records | length }}</div>
+        <div class="lbl">Total Analyses</div>
+      </div>
+    </div>
+    <div class="stat-chip">
+      <div class="sc-icon green"><i class="fas fa-check-circle"></i></div>
+      <div class="sc-info">
+        <div class="num" id="lowTotal">0</div>
+        <div class="lbl">Low Risk Results</div>
+      </div>
+    </div>
+    <div class="stat-chip">
+      <div class="sc-icon yellow"><i class="fas fa-exclamation-circle"></i></div>
+      <div class="sc-info">
+        <div class="num" id="medTotal">0</div>
+        <div class="lbl">Medium Risk Results</div>
+      </div>
+    </div>
+    <div class="stat-chip">
+      <div class="sc-icon red"><i class="fas fa-times-circle"></i></div>
+      <div class="sc-info">
+        <div class="num" id="highTotal">0</div>
+        <div class="lbl">High Risk Results</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHARTS -->
+  <div class="charts-grid">
+    <div class="chart-card large">
+      <div class="chart-head">
+        <div>
+          <div class="chart-title"><i class="fas fa-chart-area" style="color:#0ea5e9"></i> WQI Trend Area Chart</div>
+          <div class="chart-sub">Water Quality Index across saved analyses</div>
+        </div>
+      </div>
+      <div class="chart-box">
+        <canvas id="wqiAreaChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card small">
+      <div class="chart-head">
+        <div>
+          <div class="chart-title"><i class="fas fa-chart-pie" style="color:#0ea5e9"></i> Risk Distribution</div>
+          <div class="chart-sub">Overall Low / Medium / High counts</div>
+        </div>
+      </div>
+      <div class="chart-box short">
+        <canvas id="riskDistributionChart"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card full">
+      <div class="chart-head">
+        <div>
+          <div class="chart-title"><i class="fas fa-chart-line" style="color:#0ea5e9"></i> Temperature & pH Trend</div>
+          <div class="chart-sub">Dual-series trend across recorded samples</div>
+        </div>
+      </div>
+      <div class="chart-box">
+        <canvas id="tempPhChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-toolbar">
+      <div class="tt-left">
+        <h2><i class="fas fa-table" style="color:#0ea5e9;margin-right:0.4rem"></i>Analysis Records</h2>
+        <span class="count-badge" id="visibleCount">{{ records | length }} records</span>
+      </div>
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search by date, risk…">
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Date &amp; Time</th>
+            <th>pH</th>
+            <th>Temp (°C)</th>
+            <th>DO (mg/L)</th>
+            <th>WQI</th>
+            <th>Turbidity</th>
+            <th>Cholera</th>
+            <th>Typhoid</th>
+            <th>Diarrhea</th>
+            <th>Hep A</th>
+            <th>Dysentery</th>
+            <th>Giardiasis</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          {% for rec in records %}
+          <tr style="animation-delay:{{ loop.index * 0.04 }}s">
+            <td class="td-index">{{ loop.index }}</td>
+            <td>
+              <div class="td-date-main">{{ rec.created_at.strftime('%d %b %Y') }}</div>
+              <div class="td-date-sub">{{ rec.created_at.strftime('%I:%M %p') }}</div>
+            </td>
+            <td class="td-val">{{ rec.ph }}</td>
+            <td class="td-val">{{ rec.temperature }}</td>
+            <td class="td-val">{{ rec.dissolved_oxygen }}</td>
+            <td class="td-val">{{ rec.wqi }}</td>
+            <td class="td-val">{{ rec.turbidity }}</td>
+            <td><span class="risk-pill rp-{{ rec.cholera_risk }}">{{ rec.cholera_risk }}</span></td>
+            <td><span class="risk-pill rp-{{ rec.typhoid_risk }}">{{ rec.typhoid_risk }}</span></td>
+            <td><span class="risk-pill rp-{{ rec.diarrhea_risk }}">{{ rec.diarrhea_risk }}</span></td>
+            <td><span class="risk-pill rp-{{ rec.hepatitisa_risk }}">{{ rec.hepatitisa_risk }}</span></td>
+            <td><span class="risk-pill rp-{{ rec.dysentery_risk }}">{{ rec.dysentery_risk }}</span></td>
+            <td><span class="risk-pill rp-{{ rec.giardiasis_risk }}">{{ rec.giardiasis_risk }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="no-results" id="noResults">
+        <p>🔍 No records match your search. Try a different keyword.</p>
+      </div>
+    </div>
+
+    <div class="table-footer">
+      <span class="tf-info" id="footerInfo">
+        Showing <strong>{{ records | length }}</strong> of <strong>{{ records | length }}</strong> records
+      </span>
+      <a href="/upload" class="tf-action">
+        <i class="fas fa-plus"></i> New Analysis
+      </a>
+    </div>
+  </div>
+
+  {% else %}
+
+  <div class="table-card">
+    <div class="empty-state">
+      <span class="empty-icon">📋</span>
+      <h3>No Analysis Records Yet</h3>
+      <p>You haven't run any water quality analyses yet. Start your first one now to track disease risk over time.</p>
+      <a href="/upload" class="empty-btn">
+        <i class="fas fa-plus"></i> Start First Analysis
+      </a>
+    </div>
+  </div>
+
+  {% endif %}
+</div>
+
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+{% if records %}
+<script>
+const chartRecords = [
+  {% for rec in records %}
+  {
+    date: "{{ rec.created_at.strftime('%d %b') }}",
+    datetime: "{{ rec.created_at.strftime('%d %b %Y %I:%M %p') }}",
+    ph: {{ rec.ph or 0 }},
+    temperature: {{ rec.temperature or 0 }},
+    dissolved_oxygen: {{ rec.dissolved_oxygen or 0 }},
+    wqi: {{ rec.wqi or 0 }},
+    turbidity: {{ rec.turbidity or 0 }},
+    cholera_risk: "{{ rec.cholera_risk }}",
+    typhoid_risk: "{{ rec.typhoid_risk }}",
+    diarrhea_risk: "{{ rec.diarrhea_risk }}",
+    hepatitisa_risk: "{{ rec.hepatitisa_risk }}",
+    dysentery_risk: "{{ rec.dysentery_risk }}",
+    giardiasis_risk: "{{ rec.giardiasis_risk }}"
+  },
+  {% endfor %}
+].reverse();
+
+const labels = chartRecords.map(r => r.date);
+const wqiValues = chartRecords.map(r => r.wqi);
+const tempValues = chartRecords.map(r => r.temperature);
+const phValues = chartRecords.map(r => r.ph);
+
+let low = 0, med = 0, high = 0;
+chartRecords.forEach(r => {
+  ['cholera_risk','typhoid_risk','diarrhea_risk','hepatitisa_risk','dysentery_risk','giardiasis_risk'].forEach(key => {
+    if (r[key] === 'Low') low++;
+    else if (r[key] === 'Medium') med++;
+    else if (r[key] === 'High') high++;
+  });
+});
+
+Chart.defaults.font.family = 'Inter';
+Chart.defaults.color = '#64748b';
+
+new Chart(document.getElementById('wqiAreaChart'), {
+  type: 'line',
+  data: {
+    labels: labels,
+    datasets: [{
+      label: 'WQI',
+      data: wqiValues,
+      borderColor: '#0ea5e9',
+      backgroundColor: 'rgba(14,165,233,0.18)',
+      fill: true,
+      tension: 0.35,
+      pointBackgroundColor: '#0284c7',
+      pointBorderColor: '#ffffff',
+      pointBorderWidth: 2,
+      pointRadius: 4
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: { duration: 1400 },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#0f172a',
+        titleColor: '#fff',
+        bodyColor: '#cbd5e1',
+        padding: 12
+      }
+    },
+    scales: {
+      x: {
+        grid: { display: false }
+      },
+      y: {
+        beginAtZero: true,
+        grid: { color: 'rgba(148,163,184,0.15)' }
+      }
+    }
+  }
+});
+
+new Chart(document.getElementById('riskDistributionChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Low', 'Medium', 'High'],
+    datasets: [{
+      data: [low, med, high],
+      backgroundColor: ['#22c55e', '#f59e0b', '#ef4444'],
+      borderColor: '#ffffff',
+      borderWidth: 4,
+      hoverOffset: 8
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: { duration: 1400 },
+    cutout: '68%',
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: {
+          usePointStyle: true,
+          boxWidth: 10,
+          padding: 18
+        }
+      },
+      tooltip: {
+        backgroundColor: '#0f172a',
+        titleColor: '#fff',
+        bodyColor: '#cbd5e1'
+      }
+    }
+  }
+});
+
+new Chart(document.getElementById('tempPhChart'), {
+  type: 'line',
+  data: {
+    labels: labels,
+    datasets: [
+      {
+        label: 'Temperature',
+        data: tempValues,
+        borderColor: '#0ea5e9',
+        backgroundColor: 'rgba(14,165,233,0.08)',
+        tension: 0.35,
+        fill: true,
+        pointRadius: 3
+      },
+      {
+        label: 'pH',
+        data: phValues,
+        borderColor: '#7c3aed',
+        backgroundColor: 'rgba(124,58,237,0.08)',
+        tension: 0.35,
+        fill: true,
+        pointRadius: 3
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    animation: { duration: 1600 },
+    plugins: {
+      legend: {
+        position: 'top',
+        labels: {
+          usePointStyle: true,
+          boxWidth: 10,
+          padding: 18
+        }
+      },
+      tooltip: {
+        backgroundColor: '#0f172a',
+        titleColor: '#fff',
+        bodyColor: '#cbd5e1'
+      }
+    },
+    scales: {
+      x: {
+        grid: { display: false }
+      },
+      y: {
+        beginAtZero: true,
+        grid: { color: 'rgba(148,163,184,0.15)' }
+      }
+    }
+  }
+});
+</script>
+{% endif %}
+
+<script>
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 300);
+});
+
+const searchInput = document.getElementById('searchInput');
+const tableBody = document.getElementById('tableBody');
+const visibleCount = document.getElementById('visibleCount');
+const footerInfo = document.getElementById('footerInfo');
+const noResults = document.getElementById('noResults');
+const totalRows = tableBody ? tableBody.querySelectorAll('tr').length : 0;
+
+if (searchInput && tableBody) {
+  searchInput.addEventListener('input', function () {
+    const query = this.value.toLowerCase().trim();
+    const rows = tableBody.querySelectorAll('tr');
+    let visible = 0;
+
+    rows.forEach(row => {
+      const text = row.textContent.toLowerCase();
+      const match = query === '' || text.includes(query);
+      row.style.display = match ? '' : 'none';
+      if (match) visible++;
+    });
+
+    visibleCount.textContent = visible + ' record' + (visible !== 1 ? 's' : '');
+    footerInfo.innerHTML = `Showing <strong>${visible}</strong> of <strong>${totalRows}</strong> records`;
+
+    if (noResults) {
+      noResults.style.display = visible === 0 ? 'block' : 'none';
+    }
+  });
+}
+
+(function countRisks () {
+  const pills = document.querySelectorAll('.risk-pill');
+  let low = 0, med = 0, high = 0;
+
+  pills.forEach(p => {
+    if (p.classList.contains('rp-Low')) low++;
+    else if (p.classList.contains('rp-Medium')) med++;
+    else if (p.classList.contains('rp-High')) high++;
+  });
+
+  function animateCount (id, target) {
+    const el = document.getElementById(id);
+    if (!el || target === 0) { if (el) el.textContent = 0; return; }
+    let current = 0;
+    const step = Math.ceil(target / 30);
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = current;
+      if (current >= target) clearInterval(timer);
+    }, 40);
+  }
+
+  animateCount('lowTotal', low);
+  animateCount('medTotal', med);
+  animateCount('highTotal', high);
+})();
+
+document.querySelectorAll('#tableBody tr').forEach((row, i) => {
+  row.style.animationDelay = (i * 0.04) + 's';
+});
+</script>
+</body>
+</html>

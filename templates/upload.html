@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analyse Water – AquaGuard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#f0f9ff;color:#0f172a;min-height:100vh}
+
+/* TOP NAV */
+.topbar{
+  background:rgba(255,255,255,0.9);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(14,165,233,0.15);
+  padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(14,165,233,0.08);
+}
+.tbar-logo{display:flex;align-items:center;gap:0.6rem;text-decoration:none;font-size:1.2rem;font-weight:800}
+.tbar-logo .li{width:32px;height:32px;background:linear-gradient(135deg,#0ea5e9,#0284c7);border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-size:0.9rem}
+.tbar-logo span{background:linear-gradient(135deg,#0284c7,#0ea5e9);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tbar-right{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.tbar-user{font-size:0.875rem;color:#64748b;font-weight:500}
+.tbar-user strong{color:#0f172a}
+.nav-link{text-decoration:none;color:#64748b;font-size:0.875rem;font-weight:500;padding:0.4rem 0.8rem;border-radius:8px;transition:all 0.2s}
+.nav-link:hover{background:#e0f2fe;color:#0284c7}
+.btn-logout{padding:0.4rem 1rem;background:#fee2e2;color:#dc2626;border:none;border-radius:8px;font-size:0.8rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all 0.2s}
+.btn-logout:hover{background:#fecaca}
+
+/* MAIN */
+.main{max-width:900px;margin:2.5rem auto;padding:0 1.5rem}
+.page-header{
+  margin-bottom:2rem;
+  animation:fadeDown 0.5s ease;
+  text-align:center;
+}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+.page-header h1{font-size:1.8rem;font-weight:800;color:#0f172a;margin-bottom:0.3rem}
+.page-header p{color:#64748b;font-size:0.9rem}
+
+.form-card{
+  background:white;border-radius:24px;
+  box-shadow:0 8px 40px rgba(14,165,233,0.1),0 2px 8px rgba(0,0,0,0.04);
+  border:1px solid rgba(14,165,233,0.1);overflow:hidden;
+}
+.form-header{
+  background:linear-gradient(135deg,#0ea5e9,#0284c7);
+  padding:1.5rem 2rem;display:flex;align-items:center;gap:1rem;
+}
+.form-header-icon{width:44px;height:44px;background:rgba(255,255,255,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:white}
+.form-header h2{color:white;font-size:1.1rem;font-weight:700}
+.form-header p{color:rgba(255,255,255,0.8);font-size:0.8rem;margin-top:0.2rem}
+
+.form-body{padding:2rem}
+.params-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+
+.param-field{
+  background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;
+  padding:1rem 1.2rem;transition:all 0.25s ease;
+  animation:fieldAppear 0.4s ease backwards;
+}
+.param-field:nth-child(1){animation-delay:0.05s}.param-field:nth-child(2){animation-delay:0.1s}
+.param-field:nth-child(3){animation-delay:0.15s}.param-field:nth-child(4){animation-delay:0.2s}
+.param-field:nth-child(5){animation-delay:0.25s}.param-field:nth-child(6){animation-delay:0.3s}
+.param-field:nth-child(7){animation-delay:0.35s}.param-field:nth-child(8){animation-delay:0.4s}
+.param-field:nth-child(9){animation-delay:0.45s}.param-field:nth-child(10){animation-delay:0.5s}
+.param-field:nth-child(11){animation-delay:0.55s}.param-field:nth-child(12){animation-delay:0.6s}
+@keyframes fieldAppear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+.param-field:focus-within{border-color:#0ea5e9;background:white;box-shadow:0 0 0 3px rgba(14,165,233,0.1)}
+
+.param-label{
+  display:flex;align-items:center;gap:0.5rem;
+  font-size:0.75rem;font-weight:700;color:#64748b;
+  text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.4rem;
+}
+.param-label i{color:#0ea5e9;font-size:0.85rem}
+.param-input{
+  width:100%;border:none;background:transparent;
+  font-size:1rem;font-weight:600;color:#0f172a;outline:none;
+  font-family:'Inter',sans-serif;
+}
+.param-input::placeholder{color:#cbd5e1;font-weight:400}
+.param-unit{font-size:0.75rem;color:#94a3b8;margin-top:0.2rem}
+
+/* CENTERED BUTTONS */
+.form-actions{
+  padding:0 2rem 2rem;
+  display:flex;
+  gap:1rem;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.btn-reset{
+  padding:0.8rem 1.8rem;border:2px solid #e2e8f0;border-radius:12px;
+  background:white;color:#64748b;font-weight:600;font-size:0.9rem;cursor:pointer;transition:all 0.2s;
+  min-width:190px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0.5rem;
+}
+.btn-reset:hover{border-color:#0ea5e9;color:#0284c7}
+.btn-predict{
+  padding:0.8rem 2.2rem;
+  background:linear-gradient(135deg,#0ea5e9,#0284c7);color:white;
+  border:none;border-radius:12px;font-size:1rem;font-weight:700;
+  cursor:pointer;transition:all 0.3s;
+  box-shadow:0 6px 24px rgba(14,165,233,0.35);
+  display:flex;align-items:center;justify-content:center;gap:0.6rem;
+  min-width:220px;
+}
+.btn-predict:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(14,165,233,0.45)}
+.btn-predict:active{transform:translateY(0)}
+
+/* loading overlay */
+.loading-overlay{
+  display:none;position:fixed;inset:0;z-index:999;
+  background:rgba(240,249,255,0.85);backdrop-filter:blur(8px);
+  flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;
+}
+.loading-overlay.show{display:flex}
+.spinner{
+  width:60px;height:60px;border:4px solid rgba(14,165,233,0.2);
+  border-top-color:#0ea5e9;border-radius:50%;animation:spin 0.8s linear infinite
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-size:1.1rem;font-weight:600;color:#0284c7}
+
+/* info strip */
+.info-strip{
+  display:flex;
+  gap:1rem;
+  margin-bottom:1.5rem;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.info-chip{
+  display:flex;align-items:center;gap:0.5rem;
+  background:white;border:1px solid rgba(14,165,233,0.15);border-radius:100px;
+  padding:0.4rem 1rem;font-size:0.8rem;color:#0284c7;font-weight:500;
+}
+.info-chip i{color:#0ea5e9}
+
+/* responsive */
+@media (max-width:768px){
+  .topbar{
+    padding:0 1rem;height:auto;min-height:64px;
+    flex-wrap:wrap;gap:0.75rem;padding-top:0.75rem;padding-bottom:0.75rem
+  }
+  .tbar-right{width:100%;justify-content:flex-start}
+  .main{margin:1.5rem auto;padding:0 1rem}
+  .form-header{padding:1.25rem 1.25rem}
+  .form-body{padding:1.25rem}
+  .form-actions{padding:0 1.25rem 1.25rem}
+  .btn-reset,.btn-predict{width:100%;min-width:unset}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a href="/" class="tbar-logo">
+    <div class="li"><i class="fas fa-droplet"></i></div>
+    <span>AquaGuard</span>
+  </a>
+  <div class="tbar-right">
+    <span class="tbar-user">Hello, <strong>{{ user_name }}</strong></span>
+    <a href="/history" class="nav-link"><i class="fas fa-history"></i> History</a>
+      <a href="/analysis" class="nav-link"><i class="fas fa-history"></i> Analysis</a>
+    <a href="/logout" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+</div>
+
+<div class="main">
+  <div class="page-header">
+    <h1>💧 Water Quality Analysis</h1>
+    <p>Enter all 12 water parameters to get instant disease risk predictions.</p>
+  </div>
+
+  <div class="info-strip">
+    <div class="info-chip"><i class="fas fa-flask"></i> 12 Parameters</div>
+    <div class="info-chip"><i class="fas fa-viruses"></i> 6 Diseases</div>
+    <div class="info-chip"><i class="fas fa-bolt"></i> Instant Results</div>
+    <div class="info-chip"><i class="fas fa-database"></i> Auto-Saved</div>
+  </div>
+
+  <div class="form-card">
+    <div class="form-header">
+      <div class="form-header-icon"><i class="fas fa-microscope"></i></div>
+      <div>
+        <h2>Water Sample Parameters</h2>
+        <p>All fields are required for accurate prediction</p>
+      </div>
+    </div>
+
+    <form action="/predict" method="POST" id="predictForm">
+      <div class="form-body">
+        <div class="params-grid">
+
+          <div class="param-field">
+            <div class="param-label"><i class="fas fa-thermometer-half"></i> Temperature</div>
+            <input class="param-input" type="number" step="any" name="Temperature" placeholder="e.g. 28">
+            <div class="param-unit">°C — Celsius</div>
+          </div>
+
+          <div class="param-field">
+            <div class="param-label"><i class="fas fa-wind"></i> Dissolved Oxygen</div>
+            <input class="param-input" type="number" step="any" name="Dissolved Oxygen" placeholder="e.g. 6.5">
+            <div class="param-unit">mg/L</div>
+          </div>
+
+          <div class="param-field">
+            <div class="param-label"><i class="fas fa-flask"></i> pH Level</div>
+            <input class="param-input" type="number" step="any" name="pH" placeholder="e.g. 7.2">
+            <div class="param-unit">0 – 14 scale</div>
+          </div>
+
+          <div class="param-field">
+            <div class="param-label"><i class="fas fa-vial"></i> BOD</div>
+            <input class="param-input" type="number" step="any" name="BOD" placeholder="e.g. 3.5">
+            <div class="param-unit">Bio-Chemical Oxygen Demand (mg/L)</div>
+          </div>
+
+          <div class="param-field">
+            <div class="param-label"><i class="fas fa-bacteria"></i> Faecal Streptococci</div>
+            <input class="param-input" type="number" step="any" name="FS" placeholder="e.g. 150">
+            <div class="param-unit">MPN / 100 mL</div>
+          </div>
+
+          <div class="param-field">
+            <div class="param-label"><i class="fas fa-atom"></i> Nitrate</div>
+            <input class="param-input" type="number" step="any" name="Nitrate" placeholder="e.g. 10">
+            <div class="param-unit">mg/L</div>
+          </div>
+
+          <div class="param-field">
+            <div class="param-label"><i class="fas fa-biohazard"></i> Faecal Coliform</div>
+            <input class="param-input" type="number" step="any" name="FC" placeholder="e.g. 80">
+            <div class="param-unit">MPN / 100 mL</div>
+          </div>
+
+          <div class="param-field">
+            <div class="param-label"><i class="fas fa-microscope"></i> Total Coliform</div>
+            <input class="param-input" type="number" step="any" name="TC" placeholder="e.g. 200">
+            <div class="param-unit">MPN / 100 mL</div>
+          </div>
+
+          <div class="param-field">
+            <div class="param-label"><i class="fas fa-bolt"></i> Conductivity</div>
+            <input class="param-input" type="number" step="any" name="Conductivity" placeholder="e.g. 500">
+            <div class="param-unit">mho/Cm</div>
+          </div>
+
+          <div class="param-field">
+            <div class="param-label"><i class="fas fa-tint"></i> WQI</div>
+            <input class="param-input" type="number" step="any" name="WQI" placeholder="e.g. 85">
+            <div class="param-unit">Water Quality Index</div>
+          </div>
+
+          <div class="param-field">
+            <div class="param-label"><i class="fas fa-eye"></i> Turbidity</div>
+            <input class="param-input" type="number" step="any" name="Turbidity" placeholder="e.g. 4">
+            <div class="param-unit">NTU</div>
+          </div>
+
+          <div class="param-field">
+            <div class="param-label"><i class="fas fa-layer-group"></i> Solids</div>
+            <input class="param-input" type="number" step="any" name="Solids" placeholder="e.g. 500">
+            <div class="param-unit">Total Dissolved Solids (mg/L)</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="reset" class="btn-reset" onclick="return false;" id="resetBtn">
+          <i class="fas fa-undo"></i> Clear All
+        </button>
+        <button type="submit" class="btn-predict">
+          <i class="fas fa-search"></i> Predict Disease Risk
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-text">Analysing water parameters…</div>
+  <div style="color:#64748b;font-size:0.875rem">This takes less than 2 seconds</div>
+</div>
+
+<script>
+document.getElementById('predictForm').addEventListener('submit', function(e){
+  const inputs = this.querySelectorAll('input[type=number]');
+  let valid = true;
+
+  inputs.forEach(inp => {
+    if(inp.value === ''){
+      inp.closest('.param-field').style.borderColor = '#f87171';
+      valid = false;
+    }
+  });
+
+  if(!valid){
+    e.preventDefault();
+    return;
+  }
+
+  document.getElementById('loadingOverlay').classList.add('show');
+});
+
+document.getElementById('resetBtn').addEventListener('click', function(){
+  document.querySelectorAll('.param-input').forEach(i => { i.value = ''; });
+  document.querySelectorAll('.param-field').forEach(f => { f.style.borderColor = ''; });
+});
+
+document.querySelectorAll('.param-input').forEach(inp => {
+  inp.addEventListener('input', function(){
+    this.closest('.param-field').style.borderColor = '';
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaGuard – Smart Water Health Monitor</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sky:#0ea5e9;--sky-light:#e0f2fe;--sky-mid:#38bdf8;--sky-dark:#0284c7;
+  --white:#ffffff;--off-white:#f0f9ff;--text:#0f172a;--muted:#64748b;
+  --glass:rgba(255,255,255,0.25);--glass-border:rgba(255,255,255,0.4);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(255,255,255,0.85);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(14,165,233,0.15);
+  padding:0 2rem;height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all 0.3s ease;
+}
+nav.scrolled{box-shadow:0 4px 24px rgba(14,165,233,0.12)}
+.nav-logo{display:flex;align-items:center;gap:0.6rem;font-size:1.3rem;font-weight:800;color:var(--sky-dark);text-decoration:none}
+.nav-logo span{background:linear-gradient(135deg,var(--sky),var(--sky-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-logo .logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--sky),var(--sky-dark));border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:1rem}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:500;font-size:0.9rem;transition:color 0.2s}
+.nav-links a:hover{color:var(--sky)}
+.nav-btns{display:flex;gap:0.8rem}
+.btn-outline{padding:0.5rem 1.2rem;border:2px solid var(--sky);color:var(--sky);border-radius:8px;text-decoration:none;font-weight:600;font-size:0.875rem;transition:all 0.2s}
+.btn-outline:hover{background:var(--sky);color:white}
+.btn-solid{padding:0.5rem 1.2rem;background:linear-gradient(135deg,var(--sky),var(--sky-dark));color:white;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.875rem;transition:all 0.2s;box-shadow:0 4px 12px rgba(14,165,233,0.3)}
+.btn-solid:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(14,165,233,0.4)}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 30%,#bae6fd 60%,#e0f2fe 100%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding-top:68px;
+}
+.hero-bg-shapes{position:absolute;inset:0;pointer-events:none}
+.shape{position:absolute;border-radius:50%;filter:blur(60px);opacity:0.4;animation:floatShape 8s ease-in-out infinite}
+.shape-1{width:500px;height:500px;background:radial-gradient(circle,#7dd3fc,transparent);top:-100px;right:-100px;animation-delay:0s}
+.shape-2{width:400px;height:400px;background:radial-gradient(circle,#38bdf8,transparent);bottom:-150px;left:-100px;animation-delay:3s}
+.shape-3{width:300px;height:300px;background:radial-gradient(circle,#0ea5e9,transparent);top:40%;left:40%;animation-delay:1.5s}
+@keyframes floatShape{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+
+/* WATER RIPPLE */
+.ripple-container{position:absolute;bottom:0;left:0;right:0;height:120px;overflow:hidden}
+.wave{position:absolute;bottom:0;left:-200px;width:calc(100% + 400px);height:120px}
+.wave-1{animation:waveMove 6s linear infinite}
+.wave-2{animation:waveMove 9s linear infinite reverse;opacity:0.6;bottom:-10px}
+.wave-3{animation:waveMove 12s linear infinite;opacity:0.4;bottom:-20px}
+@keyframes waveMove{0%{transform:translateX(0)}100%{transform:translateX(200px)}}
+
+.hero-content{position:relative;z-index:2;text-align:center;max-width:900px;padding:2rem}
+
+/* 3D BADGE */
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(255,255,255,0.7);backdrop-filter:blur(20px);
+  border:1px solid rgba(14,165,233,0.3);border-radius:100px;
+  padding:0.4rem 1.2rem;font-size:0.8rem;font-weight:600;color:var(--sky-dark);
+  margin-bottom:1.5rem;
+  transform-style:preserve-3d;
+  animation:badgeFloat 3s ease-in-out infinite;
+  box-shadow:0 4px 20px rgba(14,165,233,0.2);
+}
+@keyframes badgeFloat{0%,100%{transform:translateY(0) rotateX(0deg)}50%{transform:translateY(-8px) rotateX(5deg)}}
+
+.hero h1{
+  font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1.1;
+  margin-bottom:1.5rem;
+  background:linear-gradient(135deg,#0f172a 0%,#0284c7 50%,#0ea5e9 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:600px;margin:0 auto 2.5rem;line-height:1.7}
+.hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem}
+.cta-primary{
+  padding:0.9rem 2.2rem;background:linear-gradient(135deg,var(--sky),var(--sky-dark));
+  color:white;border-radius:12px;text-decoration:none;font-weight:700;font-size:1rem;
+  box-shadow:0 8px 32px rgba(14,165,233,0.4);transition:all 0.3s ease;
+  transform-style:preserve-3d;position:relative;
+}
+.cta-primary::before{
+  content:'';position:absolute;inset:0;border-radius:12px;
+  background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent);
+  pointer-events:none;
+}
+.cta-primary:hover{transform:translateY(-3px) rotateX(5deg);box-shadow:0 16px 40px rgba(14,165,233,0.5)}
+.cta-secondary{
+  padding:0.9rem 2.2rem;background:rgba(255,255,255,0.8);backdrop-filter:blur(10px);
+  color:var(--sky-dark);border:2px solid rgba(14,165,233,0.3);border-radius:12px;
+  text-decoration:none;font-weight:700;font-size:1rem;transition:all 0.3s;
+}
+.cta-secondary:hover{background:white;border-color:var(--sky);transform:translateY(-2px)}
+
+/* 3D STATS CARDS */
+.hero-stats{
+  display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;
+  perspective:1000px;
+}
+.stat-card{
+  background:rgba(255,255,255,0.7);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.8);border-radius:16px;
+  padding:1.2rem 2rem;text-align:center;
+  transform-style:preserve-3d;
+  transition:transform 0.3s ease;
+  box-shadow:0 8px 32px rgba(14,165,233,0.1),0 2px 8px rgba(0,0,0,0.05);
+  cursor:default;
+}
+.stat-card:hover{transform:rotateY(10deg) rotateX(5deg) translateY(-5px)}
+.stat-num{font-size:1.8rem;font-weight:900;background:linear-gradient(135deg,var(--sky),var(--sky-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:0.78rem;color:var(--muted);font-weight:500;margin-top:0.2rem}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-50px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(50px);transition:all 0.7s cubic-bezier(0.16,1,0.3,1)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.reveal-scale{opacity:0;transform:scale(0.85);transition:all 0.6s cubic-bezier(0.16,1,0.3,1)}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+
+/* SECTIONS */
+section{padding:5rem 2rem}
+.section-tag{display:inline-block;background:var(--sky-light);color:var(--sky-dark);padding:0.3rem 1rem;border-radius:100px;font-size:0.78rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:1rem}
+.section-title{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;line-height:1.2;margin-bottom:1rem;color:var(--text)}
+.section-sub{color:var(--muted);font-size:1rem;max-width:600px;line-height:1.7}
+
+/* HOW IT WORKS */
+.hiw{background:var(--off-white)}
+.hiw-container{max-width:1100px;margin:auto;text-align:center}
+.hiw-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;margin-top:3rem}
+.step-card{
+  background:white;border-radius:20px;padding:2rem 1.5rem;
+  box-shadow:0 4px 24px rgba(14,165,233,0.08);
+  border:1px solid rgba(14,165,233,0.1);
+  position:relative;transition:all 0.3s ease;
+  transform-style:preserve-3d;
+}
+.step-card:hover{transform:translateY(-8px) rotateX(3deg);box-shadow:0 16px 40px rgba(14,165,233,0.15)}
+.step-num{
+  position:absolute;top:-16px;left:50%;transform:translateX(-50%);
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--sky),var(--sky-dark));color:white;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.9rem;
+  box-shadow:0 4px 12px rgba(14,165,233,0.4);
+}
+.step-icon{font-size:2.5rem;margin-bottom:1rem;margin-top:0.5rem}
+.step-title{font-weight:700;font-size:1rem;margin-bottom:0.5rem}
+.step-desc{color:var(--muted);font-size:0.875rem;line-height:1.6}
+
+/* DISEASES */
+.diseases-section{background:white}
+.diseases-container{max-width:1100px;margin:auto;text-align:center}
+.diseases-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem;margin-top:3rem}
+.disease-pill{
+  background:linear-gradient(135deg,#f0f9ff,#e0f2fe);
+  border:1px solid rgba(14,165,233,0.2);border-radius:16px;
+  padding:1.5rem 1rem;text-align:center;transition:all 0.3s ease;
+  transform-style:preserve-3d;cursor:default;
+}
+.disease-pill:hover{transform:translateY(-6px) rotateX(8deg);background:linear-gradient(135deg,var(--sky),var(--sky-dark));color:white;border-color:transparent;box-shadow:0 12px 32px rgba(14,165,233,0.35)}
+.disease-pill:hover .disease-icon,.disease-pill:hover .disease-name{color:white}
+.disease-icon{font-size:2rem;margin-bottom:0.5rem;display:block}
+.disease-name{font-weight:700;font-size:0.875rem;color:var(--text)}
+
+/* FEATURES */
+.features-section{background:linear-gradient(135deg,#f0f9ff,#e0f2fe)}
+.features-container{max-width:1100px;margin:auto}
+.features-header{text-align:center;margin-bottom:3rem}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem}
+.feature-card{
+  background:white;border-radius:20px;padding:2rem;
+  box-shadow:0 4px 20px rgba(14,165,233,0.06);
+  border:1px solid rgba(14,165,233,0.1);
+  transition:all 0.3s ease;transform-style:preserve-3d;
+}
+.feature-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(14,165,233,0.12)}
+.feature-icon-box{
+  width:52px;height:52px;border-radius:14px;
+  background:linear-gradient(135deg,var(--sky-light),#bae6fd);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;margin-bottom:1.2rem;
+  transition:all 0.3s;
+}
+.feature-card:hover .feature-icon-box{background:linear-gradient(135deg,var(--sky),var(--sky-dark));transform:rotateY(10deg) scale(1.1)}
+.feature-card:hover .feature-icon-box i{color:white}
+.feature-icon-box i{color:var(--sky-dark)}
+.feature-title{font-weight:700;font-size:1rem;margin-bottom:0.5rem}
+.feature-desc{color:var(--muted);font-size:0.875rem;line-height:1.6}
+
+/* CTA BANNER */
+.cta-section{
+  background:linear-gradient(135deg,var(--sky-dark),var(--sky),#7dd3fc);
+  padding:5rem 2rem;text-align:center;position:relative;overflow:hidden;
+}
+.cta-section::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.cta-inner{position:relative;max-width:700px;margin:auto}
+.cta-section h2{font-size:clamp(1.8rem,3vw,2.8rem);font-weight:800;color:white;margin-bottom:1rem}
+.cta-section p{color:rgba(255,255,255,0.85);font-size:1.05rem;margin-bottom:2rem}
+.cta-white-btn{
+  display:inline-block;padding:0.9rem 2.5rem;background:white;color:var(--sky-dark);
+  border-radius:12px;font-weight:800;font-size:1rem;text-decoration:none;
+  transition:all 0.3s;box-shadow:0 8px 32px rgba(0,0,0,0.15);
+}
+.cta-white-btn:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(0,0,0,0.2)}
+
+/* FOOTER */
+footer{background:#0f172a;color:rgba(255,255,255,0.7);padding:3rem 2rem;text-align:center}
+.footer-logo{font-size:1.4rem;font-weight:800;color:white;margin-bottom:0.5rem}
+.footer-links{display:flex;gap:1.5rem;justify-content:center;margin:1rem 0;flex-wrap:wrap}
+.footer-links a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:0.875rem;transition:color 0.2s}
+.footer-links a:hover{color:var(--sky-mid)}
+.footer-copy{font-size:0.8rem;color:rgba(255,255,255,0.4)}
+
+/* SCROLL TO TOP */
+#scrollTop{
+  position:fixed;bottom:2rem;right:2rem;width:46px;height:46px;
+  background:linear-gradient(135deg,var(--sky),var(--sky-dark));color:white;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;opacity:0;transition:all 0.3s;z-index:999;
+  box-shadow:0 4px 16px rgba(14,165,233,0.4);border:none;font-size:1rem;
+}
+#scrollTop.show{opacity:1}
+#scrollTop:hover{transform:translateY(-3px)}
+
+/* COUNTER */
+.counter{display:inline-block}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="/" class="nav-logo">
+    <div class="logo-icon"><i class="fas fa-droplet"></i></div>
+    <span>AquaGuard</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#diseases">Diseases</a></li>
+    <li><a href="#features">Features</a></li>
+  </ul>
+  <div class="nav-btns">
+    <a href="/login" class="btn-outline">Login</a>
+    <a href="/signup" class="btn-solid">Get Started</a>
+      <a href="/admin-login" class="btn-solid"><i class="fas fa-user-shield"></i> Admin</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <i class="fas fa-shield-halved"></i> AI-Powered Early Warning System
+    </div>
+    <h1>Smart Water Health<br>Monitoring System &amp; Disease<br>Prediction</h1>
+    <p>Detect water-borne disease risks before they spread. Analyse 12 water quality parameters and get instant AI predictions for 6 critical diseases.</p>
+    <div class="hero-cta">
+      <a href="/signup" class="cta-primary">
+        <i class="fas fa-rocket" style="margin-right:0.5rem"></i>Start Free Analysis
+      </a>
+      <a href="#how" class="cta-secondary">
+        <i class="fas fa-play-circle" style="margin-right:0.5rem"></i>See How It Works
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num"><span class="counter" data-target="6">0</span></div>
+        <div class="stat-label">Diseases Detected</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num"><span class="counter" data-target="12">0</span></div>
+        <div class="stat-label">Water Parameters</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num"><span class="counter" data-target="98">0</span>%</div>
+        <div class="stat-label">Model Accuracy</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">&lt;<span class="counter" data-target="2">0</span>s</div>
+        <div class="stat-label">Prediction Time</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ripple-container">
+    <svg class="wave wave-1" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,60 C240,100 480,20 720,60 C960,100 1200,20 1440,60 L1440,120 L0,120 Z" fill="rgba(14,165,233,0.15)"/>
+    </svg>
+    <svg class="wave wave-2" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1360,80 1440,40 L1440,120 L0,120 Z" fill="rgba(14,165,233,0.1)"/>
+    </svg>
+    <svg class="wave wave-3" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,80 C180,40 360,100 540,60 C720,20 900,80 1080,60 C1260,40 1380,80 1440,60 L1440,120 L0,120 Z" fill="rgba(14,165,233,0.08)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="hiw" id="how">
+  <div class="hiw-container">
+    <div class="reveal">
+      <span class="section-tag">Process</span>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-sub" style="margin:auto">Four simple steps from water sample to actionable risk report in seconds.</p>
+    </div>
+    <div class="hiw-steps">
+      <div class="step-card reveal" style="transition-delay:0.1s">
+        <div class="step-num">1</div>
+        <div class="step-icon">💧</div>
+        <div class="step-title">Collect Sample</div>
+        <div class="step-desc">Gather water sample data from your source — river, well, tap or reservoir.</div>
+      </div>
+      <div class="step-card reveal" style="transition-delay:0.2s">
+        <div class="step-num">2</div>
+        <div class="step-icon">🔬</div>
+        <div class="step-title">Enter Parameters</div>
+        <div class="step-desc">Input 12 water quality measurements like pH, turbidity, coliform counts and more.</div>
+      </div>
+      <div class="step-card reveal" style="transition-delay:0.3s">
+        <div class="step-num">3</div>
+        <div class="step-icon">🤖</div>
+        <div class="step-title">AI Analysis</div>
+        <div class="step-desc">Our XGBoost model analyses patterns across thousands of water samples instantly.</div>
+      </div>
+      <div class="step-card reveal" style="transition-delay:0.4s">
+        <div class="step-num">4</div>
+        <div class="step-icon">📊</div>
+        <div class="step-title">Risk Report</div>
+        <div class="step-desc">Receive Low / Medium / High risk levels for 6 water-borne diseases immediately.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISEASES -->
+<section class="diseases-section" id="diseases">
+  <div class="diseases-container">
+    <div class="reveal">
+      <span class="section-tag">Coverage</span>
+      <h2 class="section-title">Diseases We Detect</h2>
+      <p class="section-sub" style="margin:auto">Comprehensive screening across the most common water-borne illnesses affecting communities worldwide.</p>
+    </div>
+    <div class="diseases-grid">
+      <div class="disease-pill reveal-scale" style="transition-delay:0.05s"><span class="disease-icon">🦠</span><div class="disease-name">Cholera</div></div>
+      <div class="disease-pill reveal-scale" style="transition-delay:0.1s"><span class="disease-icon">🤒</span><div class="disease-name">Typhoid</div></div>
+      <div class="disease-pill reveal-scale" style="transition-delay:0.15s"><span class="disease-icon">🧫</span><div class="disease-name">Diarrhea</div></div>
+      <div class="disease-pill reveal-scale" style="transition-delay:0.2s"><span class="disease-icon">🫀</span><div class="disease-name">Hepatitis A</div></div>
+      <div class="disease-pill reveal-scale" style="transition-delay:0.25s"><span class="disease-icon">🔴</span><div class="disease-name">Dysentery</div></div>
+      <div class="disease-pill reveal-scale" style="transition-delay:0.3s"><span class="disease-icon">🔵</span><div class="disease-name">Giardiasis</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="features-container">
+    <div class="features-header reveal">
+      <span class="section-tag">Why AquaGuard</span>
+      <h2 class="section-title">Built for Community Health</h2>
+      <p class="section-sub" style="margin:auto">Powerful features designed for health workers, municipalities, and researchers.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal-left" style="transition-delay:0.1s">
+        <div class="feature-icon-box"><i class="fas fa-brain"></i></div>
+        <div class="feature-title">XGBoost AI Model</div>
+        <div class="feature-desc">Multi-output classification with 98%+ accuracy trained on thousands of real water quality datasets.</div>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:0.15s">
+        <div class="feature-icon-box"><i class="fas fa-bolt"></i></div>
+        <div class="feature-title">Instant Results</div>
+        <div class="feature-desc">Get disease risk predictions in under 2 seconds. No waiting — act on data as soon as it's available.</div>
+      </div>
+      <div class="feature-card reveal-right" style="transition-delay:0.2s">
+        <div class="feature-icon-box"><i class="fas fa-history"></i></div>
+        <div class="feature-title">Full History</div>
+        <div class="feature-desc">Every prediction is saved to your account. Track water quality trends over days, weeks, or months.</div>
+      </div>
+      <div class="feature-card reveal-left" style="transition-delay:0.25s">
+        <div class="feature-icon-box"><i class="fas fa-shield-halved"></i></div>
+        <div class="feature-title">Secure &amp; Private</div>
+        <div class="feature-desc">Your data is encrypted and stored securely in a dedicated database. Only you can see your records.</div>
+      </div>
+      <div class="feature-card reveal" style="transition-delay:0.3s">
+        <div class="feature-icon-box"><i class="fas fa-chart-line"></i></div>
+        <div class="feature-title">Risk Analytics</div>
+        <div class="feature-desc">Colour-coded Low / Medium / High risk levels make it easy to prioritise actions immediately.</div>
+      </div>
+      <div class="feature-card reveal-right" style="transition-delay:0.35s">
+        <div class="feature-icon-box"><i class="fas fa-mobile-screen"></i></div>
+        <div class="feature-title">Responsive Design</div>
+        <div class="feature-desc">Works perfectly on any device — desktop, tablet, or mobile. Monitor water quality anywhere, anytime.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <div class="reveal">
+      <h2>Ready to Protect Your Community?</h2>
+      <p>Join thousands of health workers using AquaGuard to prevent water-borne disease outbreaks.</p>
+      <a href="/signup" class="cta-white-btn">Create Free Account →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">💧 AquaGuard</div>
+  <p style="font-size:0.875rem;margin-bottom:1rem">Smart Health Monitoring &amp; Early Warning System</p>
+  <div class="footer-links">
+    <a href="/">Home</a>
+    <a href="#how">How It Works</a>
+    <a href="/login">Login</a>
+    <a href="/signup">Sign Up</a>
+  </div>
+  <div class="footer-copy">© 2026 AquaGuard. Built with AI &amp; care for community health.</div>
+</footer>
+
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+// Navbar scroll effect
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>20);
+  document.getElementById('scrollTop').classList.toggle('show',window.scrollY>300);
+});
+
+// Scroll reveal
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach(el=>observer.observe(el));
+
+// Counter animation
+function animateCounter(el){
+  const target=+el.dataset.target;
+  let current=0;
+  const step=target/60;
+  const timer=setInterval(()=>{
+    current+=step;
+    if(current>=target){current=target;clearInterval(timer)}
+    el.textContent=Math.floor(current);
+  },25);
+}
+const counterObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.counter').forEach(animateCounter);
+      counterObserver.unobserve(e.target);
+    }
+  });
+},{threshold:0.5});
+document.querySelectorAll('.hero-stats').forEach(el=>counterObserver.observe(el));
+
+// 3D tilt on stat cards
+document.querySelectorAll('.stat-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const rect=card.getBoundingClientRect();
+    const x=(e.clientX-rect.left)/rect.width-0.5;
+    const y=(e.clientY-rect.top)/rect.height-0.5;
+    card.style.transform=`rotateY(${x*20}deg) rotateX(${-y*20}deg) translateY(-5px)`;
+  });
+  card.addEventListener('mouseleave',()=>card.style.transform='');
+});
+</script>
+</body>
+</html>
